@@ -20,16 +20,20 @@ def assign_permission():
     
     user_id = data.get('user_id')
     file_id = data.get('file_id')  # Real ID
+    file_uuid = data.get('file_uuid') # UUID from frontend
     
-    if not user_id or not file_id:
-        return jsonify({'error': 'Missing user_id or file_id'}), 400
+    if not user_id or (not file_id and not file_uuid):
+        return jsonify({'error': 'Missing user_id or file_id/file_uuid'}), 400
         
     # Check if exists
     user = User.query.get(user_id)
-    file = File.query.get(file_id)
+    file = File.query.get(file_id) if file_id else File.query.filter_by(uuid=file_uuid).first()
     
     if not user or not file:
         return jsonify({'error': 'Invalid user or file'}), 404
+    
+    # Update file_id to guarantee it's correctly set for logging and permission creation
+    file_id = file.id
         
     # Check if permission already exists
     perm = Permission.query.filter_by(user_id=user_id, file_id=file_id).first()

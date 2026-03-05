@@ -69,7 +69,8 @@ export default function Permissions() {
         try {
             await api.post('/admin/permissions/', {
                 user_id: parseInt(selectedUser),
-                file_id: file.id,
+                file_id: file.id, // Ensure this exists, or we use file.uuid
+                file_uuid: file.uuid,
                 can_view: canView,
                 can_download: canDownload,
                 expires_at: expiresAt ? new Date(expiresAt).toISOString() : null

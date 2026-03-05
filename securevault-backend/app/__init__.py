@@ -42,4 +42,8 @@ def create_app(config_name='development'):
     app.register_blueprint(admin_permissions_bp, url_prefix='/api/admin/permissions')
     app.register_blueprint(admin_users_bp, url_prefix='/api/admin/users')
 
+    @app.route('/')
+    def health_check():
+        return {'status': 'success', 'message': 'SecureVault Backend API is running!'}, 200
+
     return app
